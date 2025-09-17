@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hut Services - Modern Accounting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Smooth scrolling for anchor links */
+      html {
+        scroll-behavior: smooth;
+      }
+      .fade-in {
+        animation: fadeIn 0.7s ease-in-out forwards;
+      }
+      .fade-out {
+        animation: fadeOut 0.7s ease-in-out forwards;
+      }
+       @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to { opacity: 0; transform: translateY(-20px); }
+      }
+      .kenburns-active {
+        animation: kenburns 7s ease-out forwards;
+      }
+      @keyframes kenburns {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.05);
+        }
+      }
+      @property --angle {
+        syntax: '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+      }
+
+      @keyframes rotate {
+        to {
+          --angle: 360deg;
+        }
+      }
+
+      .glowing-border {
+        position: relative;
+      }
+
+      .glowing-border::before,
+      .glowing-border::after {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        z-index: -1;
+        border-radius: inherit;
+        background: conic-gradient(from var(--angle), transparent 50%, var(--glow-color) 100%);
+        animation: rotate 4s linear infinite;
+        filter: blur(6px);
+        opacity: 0.8;
+      }
+
+      .glowing-border::before {
+        --glow-color: #dc2626; /* red-600 */
+      }
+
+      .glowing-border::after {
+        --glow-color: #1f2937; /* gray-800, dark smoky effect */
+        animation-delay: -2s;
+      }
+      
+      .glowing-border:hover::before {
+        --glow-color: #22c55e; /* green-500 */
+      }
+
+      .water-border {
+        position: relative;
+        z-index: 0;
+        border-radius: inherit;
+      }
+
+      .water-border::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: -3px;
+        border-radius: inherit;
+        background: linear-gradient(160deg, #2dd4bf, #6366f1, #2dd4bf); /* teal-400 to indigo-500 */
+        background-size: 300% 300%;
+        animation: water-flow 8s linear infinite;
+        filter: blur(5px);
+      }
+      
+      @keyframes water-flow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.8.2",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
